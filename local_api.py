@@ -6,9 +6,9 @@ import requests
 r = requests.get('http://127.0.0.1:8000')
 
 # TODO: print the status code
-print(f'GET Status Code: {r.status_code}')
+print('Status Code:', r.status_code)
 # TODO: print the welcome message
-print(f'GET Result: {r.json()}')
+print('Result:', r.json()['greeting'])
 
 
 
@@ -33,6 +33,6 @@ data = {
 r = requests.post('http://127.0.0.1:8000/data/', json=data)
 
 # TODO: print the status code
-print(f'POST Status Code: {r.status_code}')
+print('Status Code:', r.status_code)
 # TODO: print the result
-print(f'POST Result: {r.json()}')
+print('Result:', r.json()['result'])
