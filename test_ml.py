@@ -1,28 +1,53 @@
 import pytest
-# TODO: add necessary import
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from ml.model import (
+    train_model,
+    inference,
+    compute_model_metrics,
+    save_model,
+    load_model
+)
+
+# Sample dataset
+X_train = np.array([[0], [1], [2], [3]])
+y_train = np.array([0, 0, 1, 1])
+
+X_test = np.array([[0.5], [2.5]])
+
+# Instantiate model
+model = train_model(X_train, y_train)
+
 
 # TODO: implement the first test. Change the function name and input as needed
-def test_one():
+def test_model_algorithm():
     """
-    # add description for the first test
+    Tests that training function returns a Logistic Regression model
     """
-    # Your code here
-    pass
+    assert isinstance(model, LogisticRegression)
 
 
 # TODO: implement the second test. Change the function name and input as needed
-def test_two():
+def test_inference():
     """
-    # add description for the second test
+    Tests that model produces a prediction for each test example and that all predictions are valid labels (0 or 1)
     """
-    # Your code here
-    pass
+    preds = inference(model, X_test)
+
+    assert len(preds) == len(X_test)
+    assert set(np.unique(preds)).issubset({0, 1})
 
 
 # TODO: implement the third test. Change the function name and input as needed
-def test_three():
+def test_model_metrics():
     """
-    # add description for the third test
+    Tests that the model evaluation function correctly calculates precision, recall, and F1 score
     """
-    # Your code here
-    pass
+    y = np.array([0, 1, 1, 0])
+    preds = np.array([0, 1, 0, 0])
+    
+    p, r, fb = compute_model_metrics(y, preds)
+
+    assert p == pytest.approx(1.0)
+    assert r == pytest.approx(0.5)
+    assert fb == pytest.approx(0.667, abs=0.001)
